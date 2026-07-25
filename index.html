@@ -282,14 +282,15 @@
     };
     const previewAudio = new Audio();
     let playingStageId = '';
+    const manuallyStoppedStages = new Set();
     stages.forEach(stage => {
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'plat sound-toggle'; button.textContent = '▶ Listen'; button.setAttribute('aria-pressed', 'false');
       button.addEventListener('click', () => {
         const video = stage.querySelector('video');
-        if (playingStageId === stage.id) { video?.pause(); if (video) video.muted = true; playingStageId = ''; }
+        if (playingStageId === stage.id) { video?.pause(); if (video) video.muted = true; manuallyStoppedStages.add(stage.id); playingStageId = ''; }
         else {
-          previewAudio.pause();
+          previewAudio.pause(); manuallyStoppedStages.delete(stage.id);
           if (video) { video.pause(); video.currentTime = 0; video.removeAttribute('muted'); video.muted = false; video.defaultMuted = false; video.volume = 1; video.play().catch(() => {}); }
           playingStageId = stage.id;
         }
@@ -311,9 +312,11 @@
       const video = entry.target.querySelector('video');
       if (entry.isIntersecting) {
         setActiveStage(entry.target);
-        if (!motionReduced && video) video.play().catch(() => {});
+        if (!motionReduced && video && !manuallyStoppedStages.has(entry.target.id)) video.play().catch(() => {});
       } else if (video) {
         video.pause();
+        video.muted = true;
+        manuallyStoppedStages.delete(entry.target.id);
       }
     }), { threshold: 0.58 });
     stages.forEach(stage => stageObserver.observe(stage));
