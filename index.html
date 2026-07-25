@@ -290,7 +290,7 @@
         if (playingStageId === stage.id) { video?.pause(); if (video) video.muted = true; playingStageId = ''; }
         else {
           previewAudio.pause();
-          if (video) { video.currentTime = 0; video.muted = false; video.play().catch(() => {}); }
+          if (video) { video.pause(); video.currentTime = 0; video.removeAttribute('muted'); video.muted = false; video.defaultMuted = false; video.volume = 1; video.play().catch(() => {}); }
           playingStageId = stage.id;
         }
         document.querySelectorAll('.sound-toggle').forEach(item => { const active = item === button && playingStageId === stage.id; item.setAttribute('aria-pressed', String(active)); item.textContent = active ? '■ Stop' : '▶ Listen'; });
