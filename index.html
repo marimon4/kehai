@@ -49,7 +49,7 @@
       mask-image: radial-gradient(ellipse 50% 58% at 50% 50%, black 45%, transparent 82%);
     }
     @keyframes halo-breathe { 0%,100% { transform: translate(-50%,-50%) scale(1); opacity:0.62; } 50% { transform: translate(-50%,-50%) scale(1.018); opacity:0.74; } }
-    .hero-halo-ring { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(920px, 102vw); height: min(920px, 102vw); border-radius: 50%; border: 1px solid rgba(201,165,90,0.05); animation: ring-pulse 7s ease-in-out infinite; pointer-events: none; }
+    .hero-halo-ring { display: none; }
     @keyframes ring-pulse { 0%,100% { opacity:0.4; transform:translate(-50%,-50%) scale(1); } 50% { opacity:0.1; transform:translate(-50%,-50%) scale(1.02); } }
     .hero-reflection {
       position: absolute; top: 50%; left: 50%;
@@ -168,6 +168,10 @@
       .stage-copy { padding-bottom: 24px; }
       .stage-title { font-size: clamp(34px, 12vw, 54px); }
       .release-stage[data-release="koi"] .release-visual::before { display: none; }
+      .release-stage { display: block; min-height: auto; padding: 0; }
+      .release-visual { position: relative; inset: auto; width: 100%; aspect-ratio: 16 / 9; }
+      .release-visual video { object-fit: contain; background: #090907; }
+      .stage-copy { width: 100%; margin: 0; padding: 30px 20px 44px; background: var(--black); }
       footer { flex-direction: column; gap: 10px; text-align: center; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -235,7 +239,7 @@
         <article class="release-stage" id="wasuremono" data-release="wasuremono" data-number="KEH-005" data-title="WASUREMONO"><div class="release-visual"><video muted loop playsinline preload="none" poster="08_JACKET/wasuremono_cover.jpg"><source src="05_VIDEO/fragments/web/wasuremono.mp4" type="video/mp4"></video></div><div class="stage-copy"><p class="stage-number">KEH-005 / SINGLE / 22 JUNE 2026</p><h2 class="stage-title">WASUREMONO</h2><p class="stage-note">A trace left behind after the person leaves.</p><div class="stage-links"><a href="https://open.spotify.com/intl-ja/artist/0TyZ5uhrv3XKSyU7nTJkRn" class="plat" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/jp/artist/kehai/1896299362" class="plat" target="_blank" rel="noopener">Apple</a></div></div></article>
         <article class="release-stage" id="narabu" data-release="narabu" data-number="KEH-006" data-title="NARABU"><div class="release-visual"><video muted loop playsinline preload="none" poster="08_JACKET/narabu_cover.jpg"><source src="05_VIDEO/fragments/web/narabu.mp4" type="video/mp4"></video></div><div class="stage-copy"><p class="stage-number">KEH-006 / SINGLE / 06 JULY 2026</p><h2 class="stage-title">NARABU</h2><p class="stage-note">Bodies arranged by an unseen instruction.</p><div class="stage-links"><a href="https://open.spotify.com/intl-ja/artist/0TyZ5uhrv3XKSyU7nTJkRn" class="plat" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/jp/artist/kehai/1896299362" class="plat" target="_blank" rel="noopener">Apple</a></div></div></article>
         <article class="release-stage" id="shadow" data-release="shadow" data-number="KEH-007" data-title="SHADOW"><div class="release-visual"><video muted loop playsinline preload="none" poster="08_JACKET/shadow_cover.jpg"><source src="05_VIDEO/fragments/web/shadow.mp4" type="video/mp4"></video></div><div class="stage-copy"><p class="stage-number">KEH-007 / SINGLE / 17 JULY 2026</p><h2 class="stage-title">SHADOW</h2><p class="stage-note">It moves first. You follow later.</p><div class="stage-links"><a href="https://open.spotify.com/intl-ja/artist/0TyZ5uhrv3XKSyU7nTJkRn" class="plat" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/jp/artist/kehai/1896299362" class="plat" target="_blank" rel="noopener">Apple</a></div></div></article>
-        <article class="release-stage" id="koi" data-release="koi" data-number="KEH-008" data-title="KOI"><div class="release-visual"><video muted loop playsinline preload="none" poster="08_JACKET/koi_cover.jpg"><source src="05_VIDEO/fragments/web/koi-water.mp4" type="video/mp4"></video></div><div class="stage-copy"><p class="stage-number">KEH-008 / SINGLE / 27 JULY 2026</p><h2 class="stage-title">KOI</h2><p class="stage-note">A reflection breaks, then returns as water.</p><div class="stage-links"><a href="https://open.spotify.com/intl-ja/artist/0TyZ5uhrv3XKSyU7nTJkRn" class="plat" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/jp/artist/kehai/1896299362" class="plat" target="_blank" rel="noopener">Apple</a></div></div></article>
+        <article class="release-stage" id="koi" data-release="koi" data-number="KEH-008" data-title="KOI"><div class="release-visual"><video muted loop playsinline preload="none" poster="08_JACKET/koi_cover.jpg"><source src="05_VIDEO/fragments/web/koi-water-synced.mp4" type="video/mp4"></video></div><div class="stage-copy"><p class="stage-number">KEH-008 / SINGLE / 27 JULY 2026</p><h2 class="stage-title">KOI</h2><p class="stage-note">A reflection breaks, then returns as water.</p><div class="stage-links"><a href="https://open.spotify.com/intl-ja/artist/0TyZ5uhrv3XKSyU7nTJkRn" class="plat" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/jp/artist/kehai/1896299362" class="plat" target="_blank" rel="noopener">Apple</a></div></div></article>
       </div>
     </div>
   </section>
@@ -284,11 +288,11 @@
       button.type = 'button'; button.className = 'plat sound-toggle'; button.textContent = '▶ Listen'; button.setAttribute('aria-pressed', 'false');
       button.addEventListener('click', () => {
         const video = stage.querySelector('video');
-        if (playingStageId === stage.id) { previewAudio.pause(); playingStageId = ''; }
+        if (playingStageId === stage.id) { video?.pause(); if (video) video.muted = true; playingStageId = ''; }
         else {
           previewAudio.pause();
-          if (video) { video.currentTime = 0; video.play().catch(() => {}); }
-          previewAudio.src = audioPreviews[stage.id]; previewAudio.currentTime = 0; previewAudio.play().catch(() => {}); playingStageId = stage.id;
+          if (video) { video.currentTime = 0; video.muted = false; video.play().catch(() => {}); }
+          playingStageId = stage.id;
         }
         document.querySelectorAll('.sound-toggle').forEach(item => { const active = item === button && playingStageId === stage.id; item.setAttribute('aria-pressed', String(active)); item.textContent = active ? '■ Stop' : '▶ Listen'; });
       });
