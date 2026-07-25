@@ -176,8 +176,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
-      .release-visual video { display: none; }
-      .release-visual { background-position: center; background-size: cover; }
+      .release-visual video { animation: none !important; }
     }
   </style>
 </head>
