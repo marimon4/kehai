@@ -73,6 +73,9 @@
     .hero-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding-top: min(56vh, 520px); }
     .hero-title { font-family: var(--font-display); font-size: clamp(52px,15vw,120px); font-weight: 200; letter-spacing: 0.5em; text-indent: 0.5em; color: var(--ink); line-height: 1; animation: rise 1.6s ease both; }
     .hero-tagline { font-family: var(--font-body); font-size: clamp(13px,2.2vw,16px); font-weight: 300; letter-spacing: 0.22em; color: var(--ink-dim); margin-top: 22px; line-height: 2.2; animation: rise 1.6s 0.2s ease both; }
+    .hero-single { font-family: var(--font-mono); font-size: clamp(9px,1.4vw,11px); letter-spacing: 0.3em; color: var(--gold); margin-top: 24px; animation: rise 1.6s 0.4s ease both; }
+    .hero-release { display: inline-block; margin-top: 22px; font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.28em; color: var(--ink-dim); text-decoration: none; border-bottom: 1px solid var(--gold-dim); padding-bottom: 5px; transition: color .3s, border-color .3s; animation: rise 1.6s .6s ease both; }
+    .hero-release:hover { color: var(--gold); border-color: var(--gold); }
     @keyframes rise { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
     .scroll-cue { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 10px; animation: rise 2s 1.2s ease both; }
     .scroll-cue span { font-family: var(--font-mono); font-size: 7px; letter-spacing: 0.4em; color: var(--ink-faint); }
@@ -201,6 +204,8 @@
     <div class="hero-content">
       <h1 class="hero-title">KEHAI</h1>
       <p class="hero-tagline">You can't see me,<br>but you feel me.</p>
+      <p class="hero-single">NEW SINGLE / SEASONS / 30 AUGUST 2026</p>
+      <a class="hero-release" href="#seasons">ENTER RELEASE ↘</a>
     </div>
     <div class="scroll-cue">
       <span>scroll</span>
@@ -227,7 +232,7 @@
         <span class="archive-mark">KEHAI</span>
         <div class="archive-current" aria-live="polite"><span id="current-number">KEH-001</span><strong id="current-title">GLASS SHRINE</strong></div>
         <div class="archive-list">
-          <button type="button" data-target="glass-shrine" aria-current="true">001 / Glass Shrine</button><button type="button" data-target="yoru-yoru">002 / Yoru Yoru</button><button type="button" data-target="mawaru">003 / Mawaru</button><button type="button" data-target="still-there">004 / Still There</button><button type="button" data-target="wasuremono">005 / Wasuremono</button><button type="button" data-target="narabu">006 / Narabu</button><button type="button" data-target="shadow">007 / Shadow</button><button type="button" data-target="koi">008 / Koi</button><button type="button" data-target="hold-the-line">009 / Hold the Line</button>
+          <button type="button" data-target="glass-shrine" aria-current="true">001 / Glass Shrine</button><button type="button" data-target="yoru-yoru">002 / Yoru Yoru</button><button type="button" data-target="mawaru">003 / Mawaru</button><button type="button" data-target="still-there">004 / Still There</button><button type="button" data-target="wasuremono">005 / Wasuremono</button><button type="button" data-target="narabu">006 / Narabu</button><button type="button" data-target="shadow">007 / Shadow</button><button type="button" data-target="koi">008 / Koi</button><button type="button" data-target="hold-the-line">009 / Hold the Line</button><button type="button" data-target="seasons">010 / Seasons</button>
         </div>
       </aside>
       <div class="release-stages" id="visuals">
@@ -240,6 +245,7 @@
         <article class="release-stage" id="shadow" data-release="shadow" data-number="KEH-007" data-title="SHADOW"><div class="release-visual"><video muted loop playsinline preload="none" poster="08_JACKET/shadow_cover.jpg"><source src="05_VIDEO/fragments/web/shadow.mp4" type="video/mp4"></video></div><div class="stage-copy"><p class="stage-number">KEH-007 / SINGLE / 17 JULY 2026</p><h2 class="stage-title">SHADOW</h2><p class="stage-note">It moves first. You follow later.</p><div class="stage-links"><a href="https://open.spotify.com/intl-ja/artist/0TyZ5uhrv3XKSyU7nTJkRn" class="plat" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/jp/artist/kehai/1896299362" class="plat" target="_blank" rel="noopener">Apple</a></div></div></article>
         <article class="release-stage" id="koi" data-release="koi" data-number="KEH-008" data-title="KOI"><div class="release-visual"><video muted loop playsinline preload="none" poster="08_JACKET/koi_cover.jpg"><source src="05_VIDEO/fragments/web/koi-water-synced.mp4" type="video/mp4"></video></div><div class="stage-copy"><p class="stage-number">KEH-008 / SINGLE / 27 JULY 2026</p><h2 class="stage-title">KOI</h2><p class="stage-note">A reflection breaks, then returns as water.</p><div class="stage-links"><a href="https://open.spotify.com/intl-ja/artist/0TyZ5uhrv3XKSyU7nTJkRn" class="plat" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/jp/artist/kehai/1896299362" class="plat" target="_blank" rel="noopener">Apple</a></div></div></article>
         <article class="release-stage" id="hold-the-line" data-release="hold-the-line" data-number="KEH-009" data-title="HOLD THE LINE"><div class="release-visual"><video muted loop playsinline preload="none" poster="08_JACKET/hold_the_line_cover.png"><source src="05_VIDEO/fragments/web/hold_the_line.mp4" type="video/mp4"></video></div><div class="stage-copy"><p class="stage-number">KEH-009 / SINGLE / 10 AUGUST 2026</p><h2 class="stage-title">HOLD THE LINE</h2><p class="stage-note">The city holds because someone holds the line.</p><div class="stage-links"><a href="https://open.spotify.com/intl-ja/artist/0TyZ5uhrv3XKSyU7nTJkRn" class="plat" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/jp/artist/kehai/1896299362" class="plat" target="_blank" rel="noopener">Apple</a></div></div></article>
+        <article class="release-stage" id="seasons" data-release="seasons" data-number="KEH-010" data-title="SEASONS"><div class="release-visual"><video muted loop playsinline preload="none" poster="08_JACKET/seasons_mv_poster.jpg"><source src="05_VIDEO/fragments/web/seasons.mp4" type="video/mp4"></video></div><div class="stage-copy"><p class="stage-number">KEH-010 / SINGLE / 30 AUGUST 2026</p><h2 class="stage-title">SEASONS</h2><p class="stage-note">A year turns quietly. The signal remains.</p><div class="stage-links"></div></div></article>
       </div>
     </div>
   </section>
