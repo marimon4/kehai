@@ -1,0 +1,44 @@
+# ============================================================
+# KEHAI Virtual Live の制作用ファイルを、Webサイト(kehai.world)の
+# 公開対象から外すための設定。2026-11-01 作成。
+# Webサイトが使う 01_CHARACTER / 02_HALO / 04_STAGE / 05_VIDEO /
+# 06_AUDIO / 08_JACKET の既存ファイルには影響しない。
+# ============================================================
+
+# --- 仕様書(内部情報を含むため公開しない) ---
+/CLAUDE.md
+/AGENTS.md
+/POC_PLAN.md
+/STAGE_*.md
+/MUSE_*.md
+
+# --- Virtual Live 制作用フォルダ ---
+/assets/
+/config/
+/scripts/
+/renders/
+/handoff/
+/ポートフォリオサイト用/
+/logs/
+/_backup/
+
+# --- Oracle の未追跡の制作用参照素材（追跡済みのサイト素材は維持） ---
+/01_CHARACTER/oracle/
+
+# --- Blender ---
+*.blend
+*.blend1
+
+# --- macOS ---
+.DS_Store
+
+# --- 内部用の資料・作業フォルダ(2026-11-01 追加) ---
+/ai-team-room/
+/autonomous_ventures_phase1/
+/human_context_ai_director_research/
+/00_ORIGINALS/
+/KEHAI_PROJECT.md
+/KEHAI_OS_v1.xlsx
+/codex-idle-observe.sh
+/codex-usage-report.md
+~$*

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <title>KEHAI — SELECTED WORKS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200;300;400&family=IBM+Plex+Sans:wght@300;400&family=Space+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #0e0d0b;
+      --gold: #c9a55a;
+      --ink: #d0cbc2;
+      --ink-dim: #aaa399;
+      --rule: #312c24;
+      --display: 'Oxanium', sans-serif;
+      --body: 'IBM Plex Sans', sans-serif;
+      --mono: 'Space Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: var(--black);
+      color: var(--ink);
+      font: 300 1rem/1.65 var(--body);
+    }
+    main {
+      width: min(100% - clamp(2.5rem, 10vw, 7rem), 68rem);
+      margin-inline: auto;
+    }
+    header { padding-block: clamp(3.75rem, 8vw, 7rem) clamp(2.25rem, 5.5vw, 4rem); }
+    h1, h2, p { margin: 0; }
+    h1, h2 { font-family: var(--display); line-height: 1.15; }
+    h1 {
+      font-size: clamp(1.85rem, 6.2vw, 4.5rem);
+      font-weight: 200;
+      letter-spacing: .07em;
+    }
+    h1 span { display: inline-block; }
+    .subtitle {
+      margin-top: .75rem;
+      color: var(--ink-dim);
+      font-size: clamp(.95rem, 2vw, 1.15rem);
+      letter-spacing: .035em;
+    }
+    article {
+      border-top: 1px solid var(--rule);
+      padding-block: clamp(1.5rem, 4vw, 2.75rem) clamp(2.75rem, 7vw, 5.5rem);
+    }
+    h2 {
+      font-size: clamp(1.25rem, 3vw, 2.2rem);
+      font-weight: 300;
+      letter-spacing: .075em;
+    }
+    .work-number {
+      color: var(--gold);
+      font: .8rem var(--mono);
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+    .description { margin-top: .45rem; color: var(--ink-dim); }
+    .player {
+      position: relative;
+      margin-top: 1.25rem;
+      aspect-ratio: 16 / 9;
+      background: #080706;
+      outline: 1px solid var(--rule);
+    }
+    .player img, .player video, .play {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .player img { object-fit: contain; }
+    .player video { object-fit: contain; background: #080706; }
+    .play {
+      display: grid;
+      place-items: center;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .play span {
+      display: grid;
+      place-items: center;
+      width: clamp(3.25rem, 8vw, 4.25rem);
+      aspect-ratio: 1;
+      padding-left: .18em;
+      border: 1px solid #81715a;
+      border-radius: 50%;
+      background: #0e0d0be8;
+      font-size: 1.05rem;
+    }
+    .play:hover span, .play:focus-visible span { border-color: var(--gold); color: var(--gold); }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .player-status { margin-top: .5rem; color: var(--ink-dim); }
+    .player-status:empty { display: none; }
+    .profile {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      gap: 1.5rem 3rem;
+      padding-block: clamp(2rem, 5vw, 3.75rem) clamp(3.5rem, 9vw, 7rem);
+      border-top: 1px solid var(--rule);
+    }
+    .profile h2 { letter-spacing: .035em; }
+    .profile p { color: var(--ink-dim); }
+    .profile h2 + p { margin-top: .6rem; }
+    .location { margin-top: .15rem; }
+
+    @media (max-width: 42rem) {
+      .profile { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><span>KEHAI —</span> <span>SELECTED WORKS</span></h1>
+      <p class="subtitle">Film Direction, Visual Storytelling &amp; Original Music</p>
+    </header>
+
+    <article aria-labelledby="gokudo-title">
+      <h2 id="gokudo-title"><span class="work-number">01 —</span> GOKUDO / HAI HAI</h2>
+      <p class="description">An exploration of power, obedience and rebellion through the visual language of contemporary Japan.</p>
+      <div class="player" data-video="https://kehai-portfolio-media.erth-now.workers.dev/gokudo-hai-hai.mp4">
+        <img src="/selected-works/posters/gokudo-hai-hai.jpg" alt="" width="960" height="540" decoding="async">
+        <button class="play" type="button" aria-label="Play GOKUDO / HAI HAI" hidden><span aria-hidden="true">▶</span></button>
+        <video aria-labelledby="gokudo-title" controls playsinline preload="none" hidden></video>
+      </div>
+      <p class="player-status" role="status"></p>
+    </article>
+
+    <article aria-labelledby="we-already-know-title">
+      <h2 id="we-already-know-title"><span class="work-number">02 —</span> WE ALREADY KNOW</h2>
+      <p class="description">A reflection on war, collective memory and the fragile continuity of everyday life.</p>
+      <div class="player" data-video="https://kehai-portfolio-media.erth-now.workers.dev/we-already-know.mp4">
+        <img src="/selected-works/posters/we-already-know.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+        <button class="play" type="button" aria-label="Play WE ALREADY KNOW" hidden><span aria-hidden="true">▶</span></button>
+        <video aria-labelledby="we-already-know-title" controls playsinline preload="none" hidden></video>
+      </div>
+      <p class="player-status" role="status"></p>
+    </article>
+
+    <article aria-labelledby="mawaru-title">
+      <h2 id="mawaru-title"><span class="work-number">03 —</span> MAWARU</h2>
+      <p class="description">A cinematic meditation on loss, remembrance and the cycle of existence, inspired by Japanese traditions.</p>
+      <div class="player" data-video="https://kehai-portfolio-media.erth-now.workers.dev/mawaru.mp4">
+        <img src="/selected-works/posters/mawaru.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+        <button class="play" type="button" aria-label="Play MAWARU" hidden><span aria-hidden="true">▶</span></button>
+        <video aria-labelledby="mawaru-title" controls playsinline preload="none" hidden></video>
+      </div>
+      <p class="player-status" role="status"></p>
+    </article>
+
+    <noscript><p>Enable JavaScript to play the films.</p></noscript>
+
+    <section class="profile" aria-labelledby="creator-title">
+      <div>
+        <h2 id="creator-title">Marika Kotani</h2>
+        <p>Independent Filmmaker, Creative Director &amp; Music Producer</p>
+        <p class="location">Tokyo, Japan</p>
+      </div>
+      <p>KEHAI is an independent creative project exploring the intersection of original music, cinematic storytelling and AI-assisted filmmaking. Each work is developed through an integrated creative process encompassing concept, lyrics, music, visual direction and editing.</p>
+    </section>
+  </main>
+
+  <script>
+    let activePlayer;
+
+    function unload(player) {
+      player.video.pause();
+      player.video.removeAttribute('src');
+      player.video.load();
+      player.video.hidden = true;
+      player.button.hidden = false;
+    }
+
+    for (const frame of document.querySelectorAll('[data-video]')) {
+      const button = frame.querySelector('button');
+      const video = frame.querySelector('video');
+      const status = frame.nextElementSibling;
+      const player = { button, video };
+      button.hidden = false;
+
+      button.addEventListener('click', () => {
+        if (activePlayer) unload(activePlayer);
+        activePlayer = player;
+        status.textContent = '';
+        video.src = frame.dataset.video;
+        video.hidden = false;
+        button.hidden = true;
+        video.focus({ preventScroll: true });
+        // Start only in response to the viewer's Play action.
+        video.play().catch(() => {
+          // If the browser blocks script-initiated playback, native controls remain available.
+        });
+      });
+
+      video.addEventListener('error', () => {
+        if (activePlayer !== player || !video.error) return;
+        const restoreFocus = document.activeElement === video;
+        unload(player);
+        activePlayer = undefined;
+        status.textContent = 'This film could not load. Select Play to try again.';
+        if (restoreFocus) button.focus({ preventScroll: true });
+      });
+    }
+  </script>
+</body>
+</html>
