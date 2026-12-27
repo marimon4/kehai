@@ -330,7 +330,8 @@
       newButtons.push(button);
 
       const stage = document.createElement('article');
-      stage.className = 'release-stage record-2027';
+      const clip = work.clipVideo?.();
+      stage.className = clip ? 'release-stage' : 'release-stage record-2027';
       stage.id = work.id;
       stage.dataset.title = work.title;
       stage.dataset.number = work.status + ' / ' + work.dateText;
@@ -344,7 +345,7 @@
         </div>`;
       const cover = work.coverImage();
       cover.loading = 'lazy';
-      stage.querySelector('.release-visual').append(cover);
+      stage.querySelector('.release-visual').append(clip || cover);
       stage.querySelector('.stage-number').append(work.status + ' / ', work.dateLabel());
       stage.querySelector('.stage-title').textContent = work.title;
       stage.querySelector('.stage-note').textContent = work.headline;

@@ -4,8 +4,8 @@ const releasePlan = [
   {
     id: 'hai-hai',
     title: 'HAI HAI',
-    date: null,
-    publishAt: null,
+    date: '2027-01-03',
+    publishAt: '2027-01-03T00:00:00+09:00',
     cover: '08_JACKET/hai-hai-cover.webp',
     coverAlt: 'Black chair with the HAI HAI title in red',
     headline: 'Obedience has its own choreography.',
@@ -18,8 +18,8 @@ const releasePlan = [
   {
     id: 'tokyo-layer',
     title: 'TOKYO LAYER',
-    date: null,
-    publishAt: null,
+    date: '2027-01-19',
+    publishAt: '2027-01-19T00:00:00+09:00',
     cover: '08_JACKET/tokyo-layer-cover.webp',
     coverAlt: 'Stainless steel panel with a red B1 display and the TOKYO LAYER title',
     headline: 'One city. Countless worlds.',
@@ -64,6 +64,18 @@ window.kehaiReleases = releasePlan.map(work => {
     status: released ? 'RELEASED' : work.date ? 'SCHEDULED' : 'UPCOMING',
     headline: work.headline,
     description: work.description,
+    clipVideo() {
+      if (!released || !work.clip) return null;
+      const video = document.createElement('video');
+      video.muted = video.defaultMuted = video.loop = video.playsInline = true;
+      video.preload = 'none';
+      video.poster = work.clipPoster;
+      const source = document.createElement('source');
+      source.src = work.clip;
+      source.type = 'video/mp4';
+      video.append(source);
+      return video;
+    },
     coverImage(base = '', decorative = false) {
       const image = document.createElement('img');
       image.src = base + work.cover;
