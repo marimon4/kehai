@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>KEHAI — Press</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200;300;400&family=IBM+Plex+Sans:wght@300;400&family=Space+Mono&display=swap">
+  <style>
+    :root {
+      --black: #0e0d0b;
+      --gold: #c9a55a;
+      --ink: #d0cbc2;
+      --dim: #aaa399;
+      --rule: #312c24;
+      --display: 'Oxanium', sans-serif;
+      --mono: 'Space Mono', monospace;
+    }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--black); color: var(--ink); font: 300 16px/1.9 'IBM Plex Sans', sans-serif; }
+    main, nav { width: min(840px, 88%); margin: auto; }
+    nav, .links { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+    nav { padding: 28px 0; }
+    a, button { color: var(--dim); text-decoration: none; font: 10px/1.8 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+    a:hover, button:hover, a:focus-visible, button:focus-visible { color: var(--gold); }
+    button { padding: 0; border: 0; background: none; cursor: pointer; }
+    nav a:first-child { font: 12px var(--display); letter-spacing: .5em; margin-right: auto; }
+    header { position: relative; isolation: isolate; padding-block: clamp(64px, 11vw, 155px); }
+    header::before {
+      content: ''; position: absolute; inset: 0; z-index: -1;
+      background: url("../02_HALO/halo_01_closeup_clean.png") right center / auto 125% no-repeat;
+      mask-image: radial-gradient(ellipse 48% 58% at 78% 50%, black 25%, transparent 90%);
+      mix-blend-mode: screen; opacity: .42;
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1, h3 { font-family: var(--display); font-weight: 200; letter-spacing: .12em; }
+    h1 { font-size: clamp(48px, 9vw, 100px); line-height: 1; }
+    .print-mark, .print-name { display: none; }
+    section { padding: 48px 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 30% 1fr; gap: 20px; }
+    h2, .meta { font: 10px/2 var(--mono); text-transform: uppercase; letter-spacing: .22em; }
+    h2 { color: var(--dim); }
+    h2::before { content: '[ '; }
+    h2::after { content: ' ]'; }
+    .statement { font: 300 clamp(16px, 2vw, 20px)/1.95 var(--display); color: var(--dim); }
+    .statement p + p, .description p + p { margin-top: 1.15em; }
+    .statement .signature { color: var(--ink); }
+    .headline { margin: 22px 0 16px; font: 300 clamp(18px, 2.2vw, 23px)/1.5 var(--display); letter-spacing: .035em; }
+    .description { color: var(--dim); }
+    .work-cover { float: right; display: block; width: min(32%, 170px); height: auto; margin: 0 0 12px 16px; }
+    .release-date { margin-top: 22px; font: 12px/1.8 var(--mono); letter-spacing: .05em; }
+    #stills-list h3 { margin-bottom: 14px; font-size: 20px; }
+    .links { margin-top: 20px; }
+    .links a, .links button { border-bottom: 1px solid var(--rule); }
+    article { scroll-margin-top: 24px; padding-bottom: 36px; }
+    article + article { padding-top: 36px; border-top: 1px solid var(--rule); }
+    .meta { color: var(--gold); }
+    h3 { margin-top: 8px; font-size: clamp(25px, 4vw, 40px); line-height: 1.2; }
+    .pending { font: 11px/2 var(--mono); color: var(--dim); }
+    #contact { padding-bottom: 100px; }
+    #contact a { overflow-wrap: anywhere; text-transform: none; }
+    @media (max-width: 640px) {
+      section { grid-template-columns: 1fr; padding-block: 34px; }
+      nav { gap: 10px 16px; }
+      .meta { letter-spacing: .12em; }
+    }
+    @page { size: A4; margin: 17mm; }
+    @media print {
+      :root { --ink: black; --gold: black; --dim: #333; --black: white; --rule: #888; }
+      nav, button, header::before, .pending, .links, #works + div > a { display: none; }
+      main { width: 100%; }
+      header, section, article, article + article { padding: 12px 0; }
+      header { padding: 0 0 28px; }
+      h1 { font-size: 30px; }
+      .print-name { display: inline; }
+      .print-mark { display: block; margin: 24px auto 0; width: 62mm; border-radius: 50%; }
+      h3 { font-size: 22px; }
+      section { display: block; }
+      h2 { margin-bottom: 12px; }
+      .statement { font-size: 13pt; line-height: 1.75; }
+      .description { font-size: 11pt; line-height: 1.55; }
+      .headline { font-size: 14pt; margin: 12px 0; }
+      .work-cover { width: 32mm; }
+      .statement p + p, .description p + p { margin-top: .75em; }
+      .release-date { margin-top: 12px; }
+      article { break-inside: avoid; }
+      section[aria-labelledby="works"] { break-before: page; }
+      header::after { content: 'kehai.world/press/'; font: 11px var(--mono); }
+      #contact { padding-bottom: 0; }
+      section:has(.pending) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="../">KEHAI</a>
+    <a href="../#releases">Records</a>
+    <a href="#contact" hidden>Contact</a>
+  </nav>
+  <main>
+    <header><h1><span class="print-name">KEHAI / </span>PRESS</h1></header>
+    <section aria-labelledby="epk">
+      <h2 id="epk">EPK</h2>
+      <div>
+        <div class="statement">
+          <p>KEHAI is an independent music and visual art project from Japan, exploring the intersection of ritual, technology, memory and sound.</p>
+          <p>Rooted in Ritual Futurism, KEHAI brings Japanese cultural memory into dialogue with contemporary electronic music, cinematic imagery and speculative worlds.</p>
+          <p>Working across music, moving images and AI-assisted creative processes, KEHAI explores the space between the familiar and the unknown, the ancient and the yet to exist.</p>
+          <p class="signature">A masked oracle.<br>Sound you can't see.<br>Presence you can't ignore.</p>
+          <img class="print-mark" src="../02_HALO/halo_01_closeup_clean.png" alt="">
+        </div>
+        <div class="links" id="kit-links">
+          <button type="button" hidden>Print EPK</button>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="works">
+      <h2 id="works">Works</h2>
+      <div>
+        <div id="work-list">
+          <noscript>
+            <p>HAI HAI / DATE TBA</p>
+            <p>TOKYO LAYER / DATE TBA</p>
+          </noscript>
+        </div>
+        <a href="../#releases">Records / Fragments ↗</a>
+      </div>
+    </section>
+    <section aria-labelledby="stills" hidden>
+      <h2 id="stills">Press Stills</h2>
+      <div id="stills-list"><p class="pending">Pending</p></div>
+    </section>
+    <section id="contact" aria-labelledby="inquiries" hidden>
+      <h2 id="inquiries">Press Contact</h2>
+      <div id="inbox"></div>
+    </section>
+  </main>
+  <script src="../releases.js"></script>
+  <script>
+    const press = {
+      epk: '',
+      stills: {},
+      email: ''
+    };
+    const printButton = document.querySelector('#kit-links button');
+    printButton.hidden = false;
+    printButton.addEventListener('click', () => window.print());
+
+    function resource(label, url) {
+      const link = document.createElement('a');
+      link.textContent = label;
+      link.href = url;
+      return link;
+    }
+    if (press.epk) {
+      document.querySelector('#kit-links').prepend(resource('Download EPK', press.epk));
+    }
+    if (press.email) {
+      document.querySelector('#contact').hidden = false;
+      document.querySelector('nav a[href="#contact"]').hidden = false;
+      document.querySelector('#inbox').replaceChildren(resource(press.email, 'mailto:' + press.email));
+    }
+    const stillsList = document.querySelector('#stills-list');
+    const stillsSection = document.querySelector('[aria-labelledby="stills"]');
+    stillsSection.hidden = !localHost;
+    const releaseDate = new Intl.DateTimeFormat('en-US', {
+      month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+    });
+    for (const work of window.kehaiReleases || []) {
+      const article = document.createElement('article');
+      article.id = work.id;
+      const meta = document.createElement('p');
+      meta.className = 'meta';
+      meta.textContent = work.status;
+      const title = document.createElement('h3');
+      title.textContent = work.title;
+      const headline = document.createElement('p');
+      headline.className = 'headline';
+      headline.textContent = work.headline;
+      const description = document.createElement('div');
+      description.className = 'description';
+      for (const paragraph of work.description) {
+        const text = document.createElement('p');
+        text.textContent = paragraph;
+        description.append(text);
+      }
+      const cover = work.coverImage('../');
+      cover.className = 'work-cover';
+      const release = document.createElement('p');
+      release.className = 'release-date';
+      release.append('Release — ', work.dateLabel(releaseDate), '.');
+      article.append(cover, meta, title, headline, description, release);
+      const links = document.createElement('div');
+      links.className = 'links';
+      links.append(resource('Records ↗', '../' + (localHost ? location.search : '') + '#' + work.id), ...work.links());
+      article.append(links);
+      document.querySelector('#work-list').append(article);
+      const stills = press.stills[work.id];
+      if (!stills?.length) continue;
+      stillsSection.hidden = false;
+      stillsList.querySelector('.pending')?.remove();
+      const group = document.createElement('article');
+      const name = document.createElement('h3');
+      name.textContent = work.title;
+      group.append(name);
+      for (const still of stills) {
+        const item = document.createElement('p');
+        item.append(resource(still.title, still.url), ' ' + still.credit);
+        group.append(item);
+      }
+      stillsList.append(group);
+    }
+  </script>
+</body>
+</html>
