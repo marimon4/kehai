@@ -8,6 +8,8 @@ const releasePlan = [
     publishAt: '2027-01-03T00:00:00+09:00',
     cover: '08_JACKET/hai-hai-cover.webp',
     coverAlt: 'Black chair with the HAI HAI title in red',
+    clip: '05_VIDEO/fragments/web/hai_hai.mp4',
+    clipPoster: '05_VIDEO/fragments/web/hai_hai-poster.jpg',
     headline: 'Obedience has its own choreography.',
     description: [
       'Drawing on the visual language of Japanese yakuza culture and political authority, HAI HAI explores the rituals of power, hierarchy and submission.',
@@ -65,7 +67,7 @@ window.kehaiReleases = releasePlan.map(work => {
     headline: work.headline,
     description: work.description,
     clipVideo() {
-      if (!released || !work.clip) return null;
+      if (!work.clip) return null;
       const video = document.createElement('video');
       video.muted = video.defaultMuted = video.loop = video.playsInline = true;
       video.preload = 'none';
